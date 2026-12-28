@@ -1,1 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAKU SAKU &amp; Karito Order Summary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="glass-card header-bar">
+      <div>
+        <h1>SAKU SAKU &amp; Karito</h1>
+        <p class="subtitle">Liquid Glass Order &amp; Payment Summary</p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language toggle">
+        <button type="button" id="btnLangTH" class="active">TH</button>
+        <button type="button" id="btnLangEN">EN</button>
+      </div>
+    </header>
 
+    <main class="grid-layout">
+      <section class="glass-card form-col">
+        <div id="accordionContainer"></div>
+
+        <div class="shipping-box">
+          <div class="shipping-row">
+            <label for="shippingInput">ค่าจัดส่ง (บาท)</label>
+            <input type="number" id="shippingInput" min="0" step="1" value="0">
+          </div>
+          <div class="preset-row">
+            <button type="button" class="chip" data-ship="0">ส่งฟรี (0)</button>
+            <button type="button" class="chip" data-ship="50">50</button>
+            <button type="button" class="chip" data-ship="80">80</button>
+            <button type="button" class="chip" data-ship="100">100</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="glass-card summary-col">
+        <div class="summary-stats">
+          <div><span>ส่วนลดรวม</span><strong id="statDiscount">0 บาท</strong></div>
+          <div><span>ค่าจัดส่ง</span><strong id="statShipping">0 บาท</strong></div>
+          <div><span>ยอดสุทธิ</span><strong id="statGrandTotal">0 บาท</strong></div>
+        </div>
+
+        <textarea id="summaryOutput" rows="18" readonly></textarea>
+
+        <div class="actions">
+          <button type="button" id="copyBtn" class="primary-btn">คัดลอกข้อความ</button>
+          <button type="button" id="resetBtn" class="ghost-btn">ล้างรายการ</button>
+        </div>
+        <p id="toastMsg" class="toast" aria-live="polite"></p>
+      </aside>
+    </main>
+  </div>
+
+  <div id="bonusModal" class="modal hidden" aria-hidden="true">
+    <div class="glass-card modal-box">
+      <h3 id="bonusTitle">เลือกสินค้าแถม (15 แถม 1)</h3>
+      <p id="bonusDesc" class="muted"></p>
+      <div id="bonusChoices" class="bonus-list"></div>
+      <div class="actions">
+        <button type="button" id="clearBonusBtn" class="ghost-btn">ล้างของแถม</button>
+        <button type="button" id="closeBonusModal" class="primary-btn">ยืนยันของแถม</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
